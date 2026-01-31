@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    <style>
+        /* CSS Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: white;
+        }
+
+        .game-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+            width: 350px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .score-container {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .score-box {
+            flex: 1;
+        }
+
+        .score-val {
+            font-size: 2.5rem;
+            display: block;
+            color: #00f2fe;
+        }
+
+        .result-display {
+            height: 100px;
+            margin: 20px 0;
+        }
+
+        #status {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        #detail {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+        }
+
+        .choice-btn {
+            background: white;
+            border: none;
+            font-size: 2.5rem;
+            padding: 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .choice-btn:hover {
+            transform: scale(1.1);
+            background: #f0f0f0;
+        }
+
+        .choice-btn:active {
+            transform: scale(0.9);
+        }
+
+        #reset {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #ff416c;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            display: none;
+            font-weight: bold;
+        }
+
+        #reset:hover {
+            background: #ff4b2b;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-card">
+        <h2>R-P-S Game</h2>
+        
+        <div class="score-container">
+            <div class="score-box">
+                PLAYER
+                <span id="p-score" class="score-val">0</span>
+            </div>
+            <div class="score-box">
+                CPU
+                <span id="c-score" class="score-val">0</span>
+            </div>
+        </div>
+
+        <div class="result-display">
+            <p id="status">Pick one!</p>
+            <p id="detail">First to 5 wins the match.</p>
+        </div>
+
+        <div class="button-group">
+            <button class="choice-btn" onclick="play('rock')">✊</button>
+            <button class="choice-btn" onclick="play('paper')">✋</button>
+            <button class="choice-btn" onclick="play('scissors')">✌️</button>
+        </div>
+
+        <button id="reset" onclick="resetGame()">RESET MATCH</button>
+    </div>
+
+    <script>
+        /* JavaScript Logic */
+        let pScore = 0;
+        let cScore = 0;
+        const statusText = document.getElementById('status');
+        const detailText = document.getElementById('detail');
+        const pScoreText = document.getElementById('p-score');
+        const cScoreText = document.getElementById('c-score');
+        const resetBtn = document.getElementById('reset');
+
+        function play(pChoice) {
+            if (pScore === 5 || cScore === 5) return;
+
+            const choices = ['rock', 'paper', 'scissors'];
+            const cChoice = choices[Math.floor(Math.random() * 3)];
+            
+            if (pChoice === cChoice) {
+                update('Tie!', `Both chose ${pChoice}`);
+            } else if (
+                (pChoice === 'rock' && cChoice === 'scissors') ||
+                (pChoice === 'paper' && cChoice === 'rock') ||
+                (pChoice === 'scissors' && cChoice === 'paper')
+            ) {
+                pScore++;
+                update('Point for You!', `${pChoice} beats ${cChoice}`);
+            } else {
+                cScore++;
+                update('Point for CPU!', `${cChoice} beats ${pChoice}`);
+            }
+
+            checkMatchWinner();
+        }
+
+        function update(msg, sub) {
+            statusText.textContent = msg;
+            detailText.textContent = sub;
+            pScoreText.textContent = pScore;
+            cScoreText.textContent = cScore;
+        }
+
+        function checkMatchWinner() {
+            if (pScore === 5) {
+                statusText.textContent = "Victory! 🎉";
+                resetBtn.style.display = "inline-block";
+            } else if (cScore === 5) {
+                statusText.textContent = "Defeat! 🤖";
+                resetBtn.style.display = "inline-block";
+            }
+        }
+
+        function resetGame() {
+            pScore = 0;
+            cScore = 0;
+            pScoreText.textContent = '0';
+            cScoreText.textContent = '0';
+            statusText.textContent = "Pick one!";
+            detailText.textContent = "First to 5 wins the match.";
+            resetBtn.style.display = "none";
+        }
+    </script>
+</body>
+</html>
